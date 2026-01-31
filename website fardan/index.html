@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FardanXStore - Top Up Mobile Legends</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary-color: #d4af37;
+            --primary-hover: #b4942b;
+            --bg-dark: #0f1014;
+            --bg-card: #1b1e24;
+            --bg-card-hover: #252932;
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: #2f3440;
+            --accent-blue: #3b82f6;
+            --success: #10b981;
+            --error: #ef4444;
+            --nav-height: 70px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            background-image: radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 20%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding-bottom: 80px;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: rgba(15, 16, 20, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            height: var(--nav-height);
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -24px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--primary-color);
+            box-shadow: 0 -2px 10px var(--primary-color);
+        }
+
+        /* --- PAGES / SECTIONS --- */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+            padding-top: 30px;
+            flex: 1;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* --- HOME PAGE --- */
+        .hero-banner {
+            background: url('logoo.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-title {
+            font-size: 3rem;
+            color: var(--primary-color);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 25px;
+        }
+
+        .btn-cta {
+            background-color: var(--primary-color);
+            color: #000;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-family: 'Rajdhani', sans-serif;
+            display: inline-block;
+            transition: transform 0.2s;
+        }
+
+        .btn-cta:hover {
+            transform: scale(1.05);
+            background-color: var(--primary-hover);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .game-card-home {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .game-card-home:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+        }
+
+        .game-thumb {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+
+        .game-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .game-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+
+        .game-publisher {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- PRODUCT PAGE --- */
+        .topup-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+            padding-bottom: 40px;
+        }
+
+        @media (max-width: 850px) {
+            .topup-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .game-sidebar {
+                position: relative !important;
+                top: 0 !important;
+                margin-bottom: 20px;
+            }
+        }
+
+        .game-sidebar {
+            background: linear-gradient(135deg, #2a2d35, #1b1e24);
+            border-radius: 15px;
+            padding: 20px;
+            position: sticky;
+            top: 100px;
+            border: 1px solid var(--border-color);
+            height: fit-content;
+        }
+
+        .game-cover-sidebar {
+            width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .form-section {
+            background-color: var(--bg-card);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 1px solid var(--border-color);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .step-number {
+            background-color: var(--primary-color);
+            color: #000;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 12px;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .input-group-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 15px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .form-control.error {
+            border-color: var(--error);
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+
+            10%,
+            90% {
+                transform: translate3d(-1px, 0, 0);
+            }
+
+            20%,
+            80% {
+                transform: translate3d(2px, 0, 0);
+            }
+
+            30%,
+            50%,
+            70% {
+                transform: translate3d(-4px, 0, 0);
+            }
+
+            40%,
+            60% {
+                transform: translate3d(4px, 0, 0);
+            }
+        }
+
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+        }
+
+        .item-card {
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 15px 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .item-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--text-muted);
+        }
+
+        .item-card.active {
+            border-color: var(--primary-color);
+            background-color: rgba(212, 175, 55, 0.1);
+        }
+
+        .item-icon {
+            width: 40px;
+            height: 40px;
+            margin-bottom: 8px;
+            object-fit: contain;
+        }
+
+        .item-amount {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .item-bonus {
+            font-size: 0.75rem;
+            color: var(--primary-color);
+            margin-top: 4px;
+        }
+
+        .payment-group {
+            margin-bottom: 20px;
+        }
+
+        .group-title {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background-color: var(--bg-dark);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .payment-item:hover {
+            background-color: var(--bg-card-hover);
+        }
+
+        .payment-item.active {
+            border-color: var(--primary-color);
+            background-color: rgba(212, 175, 55, 0.08);
+        }
+
+        .payment-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .icon-dana {
+            color: #118eea;
+        }
+
+        .icon-gopay {
+            color: #00b14f;
+        }
+
+        .icon-ovo {
+            color: #4c3494;
+        }
+
+        .icon-qris {
+            color: #ed1c24;
+        }
+
+        .icon-va {
+            color: #f7931a;
+        }
+
+        .icon-shopee {
+            color: #ee4d2d;
+        }
+
+        /* --- CHECK TRANSACTION PAGE --- */
+        .check-container {
+            max-width: 600px;
+            margin: 50px auto;
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .check-icon {
+            font-size: 4rem;
+            color: var(--accent-blue);
+            margin-bottom: 20px;
+        }
+
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+        }
+
+        .result-box {
+            margin-top: 30px;
+            text-align: left;
+            border-top: 1px solid var(--border-color);
+            padding-top: 20px;
+            display: none;
+        }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-pending {
+            background: rgba(234, 179, 8, 0.2);
+            color: #eab308;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+        }
+
+        /* --- FOOTER ACTION BAR --- */
+        .action-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(27, 30, 36, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 20px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transform: translateY(100%);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 900;
+        }
+
+        .action-bar.visible {
+            transform: translateY(0);
+        }
+
+        .total-amount {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .btn-checkout {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-hover));
+            color: #000;
+            border: none;
+            padding: 12px 35px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            text-transform: uppercase;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 60px;
+        }
+
+        /* --- TOAST & MODAL --- */
+        .toast-container {
+            position: fixed;
+            top: 90px;
+            right: 20px;
+            z-index: 2000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background-color: var(--bg-card);
+            border-left: 4px solid var(--primary-color);
+            padding: 15px 20px;
+            border-radius: 4px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+            animation: slideIn 0.3s;
+            min-width: 300px;
+        }
+
+        .toast.error {
+            border-left-color: var(--error);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 3000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            background-color: var(--bg-card);
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--border-color);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .modal-overlay.open .modal-content {
+            transform: scale(1);
+        }
+
+        .btn-confirm {
+            width: 100%;
+            padding: 12px;
+            background: var(--accent-blue);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 10px;
+        }
+
+        .btn-cancel {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border-color);
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGASI -->
+    <nav class="navbar">
+        <div class="container nav-content">
+            <div class="logo" onclick="navigateTo('home')">
+                <i class="fa-solid fa-bolt"></i>
+                <span>Fardan<span style="color:white">XStore</span></span>
+            </div>
+            <div class="nav-links">
+                <a onclick="navigateTo('home')" id="nav-home" class="active">Beranda</a>
+                <a onclick="navigateTo('product')" id="nav-product">Produk</a>
+                <a onclick="navigateTo('check')" id="nav-check">Cek Transaksi</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- KONTEN UTAMA -->
+    <main class="container">
+
+        <!-- === HALAMAN: BERANDA === -->
+        <section id="home" class="page-section active">
+            <div class="hero-banner">
+                <h1 class="hero-title">Top Up Mobile Legends</h1>
+                <p class="hero-subtitle">Layanan Top Up Diamond Mobile Legends Termurah, Tercepat, dan Terpercaya.</p>
+                <a href="#" onclick="navigateTo('product')" class="btn-cta">Top Up Sekarang <i
+                        class="fa-solid fa-arrow-right"></i></a>
+            </div>
+
+            <h2 style="margin-bottom: 20px; font-size: 1.8rem;">Game Populer</h2>
+            <div class="games-grid">
+                <!-- Kartu Mobile Legends Saja -->
+                <div class="game-card-home" onclick="navigateTo('product')">
+                    <img src="mobile legends black icon.jpg" alt="Mobile Legends" class="game-thumb">
+                    <div class="game-info">
+                        <div class="game-name">Mobile Legends</div>
+                        <div class="game-publisher">Moonton</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === HALAMAN: PRODUK (TOP UP FORM) === -->
+        <section id="product" class="page-section">
+            <div class="topup-layout">
+
+                <!-- Sidebar Info Game -->
+                <aside>
+                    <div class="game-sidebar">
+                        <img id="sidebar-image" src="mobile legends black icon.jpg" alt="Mobile Legends Cover"
+                            class="game-cover-sidebar">
+                        <h2 id="sidebar-title" style="font-size: 1.5rem; margin-bottom: 5px;">Mobile Legends</h2>
+                        <div id="sidebar-publisher"
+                            style="color: var(--text-muted); font-size: 0.9rem; display: flex; align-items: center; gap: 5px; margin-bottom: 15px;">
+                            <i class="fa-solid fa-building"></i> Moonton
+                        </div>
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <span
+                                style="background: rgba(59, 130, 246, 0.2); color: var(--accent-blue); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight:bold;">INSTAN</span>
+                            <span
+                                style="background: rgba(16, 185, 129, 0.2); color: var(--success); padding: 4px 8px; border-radius: 4px; font-size: 0.75rem; font-weight:bold;">AMAN</span>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Form Transaksi -->
+                <section>
+                    <!-- Step 1 -->
+                    <div class="form-section" id="step1">
+                        <div class="step-header">
+                            <div class="step-number">1</div>
+                            <h3 class="step-title">Masukkan Data Akun</h3>
+                        </div>
+                        <div class="input-group-row">
+                            <div>
+                                <input type="number" class="form-control" id="userid" placeholder="User ID">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Contoh:
+                                    12345678</p>
+                            </div>
+                            <div id="zoneid-container">
+                                <input type="number" class="form-control" id="zoneid" placeholder="Zone ID">
+                                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Contoh: 1234
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="form-section" id="step2">
+                        <div class="step-header">
+                            <div class="step-number">2</div>
+                            <h3 class="step-title">Pilih Nominal</h3>
+                        </div>
+                        <div class="items-grid" id="item-grid"></div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="form-section" id="step3">
+                        <div class="step-header">
+                            <div class="step-number">3</div>
+                            <h3 class="step-title">Pilih Pembayaran</h3>
+                        </div>
+
+                        <div class="payment-group">
+                            <div class="group-title">E-Wallet & QRIS</div>
+                            <div id="payment-ewallet"></div>
+                        </div>
+
+                        <div class="payment-group">
+                            <div class="group-title">Virtual Account</div>
+                            <div id="payment-va"></div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </section>
+
+        <!-- === HALAMAN: CEK TRANSAKSI === -->
+        <section id="check" class="page-section">
+            <div class="check-container">
+                <i class="fa-solid fa-magnifying-glass check-icon"></i>
+                <h2 style="margin-bottom: 10px;">Cek Transaksi</h2>
+                <p style="color: var(--text-muted); margin-bottom: 20px;">Masukkan nomor Invoice Anda untuk melihat
+                    status pembayaran.</p>
+
+                <div class="search-box">
+                    <input type="text" id="invoiceInput" class="form-control" placeholder="Contoh: INV-20231201-001"
+                        style="flex:1;">
+                    <button class="btn-checkout" onclick="checkTransactionStatus()">Cari</button>
+                </div>
+
+                <div id="transactionResult" class="result-box">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: var(--text-muted);">Item:</span>
+                        <span style="font-weight: bold;" id="result-item">86 Diamonds</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <span style="color: var(--text-muted);">Harga:</span>
+                        <span style="font-weight: bold;" id="result-price">Rp 20.000</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                        <span style="color: var(--text-muted);">Status:</span>
+                        <span id="statusBadge" class="status-badge status-pending">Menunggu Pembayaran</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Sticky Footer Action Bar -->
+    <div class="action-bar" id="actionBar">
+        <div class="total-price">
+            <span style="font-size: 0.8rem; color: var(--text-muted);">Total Pembayaran</span>
+            <span class="total-amount" id="totalAmountDisplay">Rp 0</span>
+        </div>
+        <button class="btn-checkout" onclick="openConfirmation()">Beli Sekarang</button>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 MLBB Store. All rights reserved.</p>
+            <p id="footer-subtext" style="margin-top:5px;">Selamat datang di toko top up Mobile Legends terpercaya.</p>
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Modal Konfirmasi -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-content">
+            <div style="font-size: 3rem; color: var(--primary-color); margin-bottom: 15px;">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <h2>Konfirmasi Pesanan</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.9rem;">Mohon periksa kembali data
+                pesanan.</p>
+
+            <div
+                style="text-align: left; margin: 20px 0; background: var(--bg-dark); padding: 15px; border-radius: 8px; font-size: 0.9rem; border: 1px solid var(--border-color);">
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                    <span>Game:</span> <span id="confirmGame">Mobile Legends</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                    <span>Nickname:</span> <span id="confirmNick">-</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                    <span>ID:</span> <span id="confirmID">-</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                    <span>Item:</span> <span id="confirmItem">-</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-bottom: 8px; border-bottom: 1px dashed var(--border-color); padding-bottom: 8px;">
+                    <span>Metode:</span> <span id="confirmPayment">-</span>
+                </div>
+                <div
+                    style="display: flex; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color);">
+                    <span style="font-weight: bold;">Total Bayar:</span>
+                    <span style="color: var(--primary-color); font-weight: bold;" id="confirmTotal">Rp 0</span>
+                </div>
+            </div>
+
+            <button class="btn-confirm" id="btnConfirmPay" onclick="processPayment()">Konfirmasi & Bayar</button>
+            <button class="btn-cancel" onclick="closeModal()">Batalkan</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA MOBILE LEGENDS SAJA ---
+        const mlbbData = {
+            name: 'Mobile Legends',
+            publisher: 'Moonton',
+            currencyName: 'Diamonds',
+            currencyIcon: 'dd.png', // Ikon Diamond Biru
+            products: [
+                { id: 1, amount: 5, bonus: 0, price: 1500 },
+                { id: 2, amount: 12, bonus: 1, price: 3500 },
+                { id: 3, amount: 28, bonus: 3, price: 8500 },
+                { id: 4, amount: 59, bonus: 5, price: 17000 },
+                { id: 5, amount: 86, bonus: 8, price: 24000 },
+                { id: 6, amount: 172, bonus: 16, price: 48000 },
+                { id: 7, amount: 257, bonus: 25, price: 72000 },
+                { id: 8, amount: 706, bonus: 40, price: 195000 },
+            ]
+        };
+
+        const payments = {
+            ewallet: [
+                { id: 'dana', name: 'DANA', icon: 'fa-solid fa-wallet', class: 'icon-dana' },
+                { id: 'gopay', name: 'GoPay', icon: 'fa-solid fa-motorcycle', class: 'icon-gopay' },
+                { id: 'ovo', name: 'OVO', icon: 'fa-solid fa-circle', class: 'icon-ovo' },
+                { id: 'shopee', name: 'ShopeePay', icon: 'fa-solid fa-bag-shopping', class: 'icon-shopee' },
+                { id: 'qris', name: 'QRIS', icon: 'fa-solid fa-qrcode', class: 'icon-qris' },
+            ],
+            va: [
+                { id: 'bca', name: 'BCA Virtual Account', icon: 'fa-solid fa-building-columns', class: 'icon-va' },
+                { id: 'mandiri', name: 'Mandiri Virtual Account', icon: 'fa-solid fa-building-columns', class: 'icon-va' },
+                { id: 'bri', name: 'BRI Virtual Account', icon: 'fa-solid fa-building-columns', class: 'icon-va' },
+                { id: 'bni', name: 'BNI Virtual Account', icon: 'fa-solid fa-building-columns', class: 'icon-va' },
+            ]
+        };
+
+        // --- STATE ---
+        let selectedItem = null;
+        let selectedPayment = null;
+
+        // --- INIT ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderItems();
+            renderPayments();
+        });
+
+        // --- RENDER ITEMS (MLBB) ---
+        function renderItems() {
+            const grid = document.getElementById('item-grid');
+            grid.innerHTML = '';
+
+            mlbbData.products.forEach(item => {
+                const card = document.createElement('div');
+                card.className = `item-card ${selectedItem && selectedItem.id === item.id ? 'active' : ''}`;
+                card.onclick = () => selectItem(item);
+
+                card.innerHTML = `
+                    <img src="${mlbbData.currencyIcon}" alt="${mlbbData.currencyName}" class="item-icon">
+                    <div class="item-amount">${item.amount}</div>
+                    ${item.bonus > 0 ? `<div class="item-bonus">+${item.bonus} Bonus</div>` : ''}
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // --- RENDER PAYMENTS ---
+        function renderPayments() {
+            renderPaymentGroup('payment-ewallet', payments.ewallet);
+            renderPaymentGroup('payment-va', payments.va);
+        }
+
+        function renderPaymentGroup(containerId, methods) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+
+            methods.forEach(method => {
+                const item = document.createElement('div');
+                const isActive = selectedPayment && selectedPayment.id === method.id;
+                item.className = `payment-item ${isActive ? 'active' : ''}`;
+
+                let priceDisplay = '-';
+                if (selectedItem) {
+                    priceDisplay = formatRupiah(selectedItem.price);
+                }
+
+                item.onclick = () => selectPayment(method, item);
+
+                item.innerHTML = `
+                    <div class="payment-logo">
+                        <i class="${method.icon} ${method.class}"></i>
+                        <span>${method.name}</span>
+                    </div>
+                    <div class="payment-price" id="price-${method.id}">${priceDisplay}</div>
+                `;
+                container.appendChild(item);
+            });
+        }
+
+        // --- INTERACTION LOGIC ---
+        function selectItem(item) {
+            // Validasi User ID
+            const userId = document.getElementById('userid').value.trim();
+            const zoneId = document.getElementById('zoneid').value.trim();
+
+            if (!userId || !zoneId) {
+                showToast('Mohon isi User ID dan Zone ID terlebih dahulu!', 'error');
+                const step1 = document.getElementById('step1');
+                step1.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('userid').classList.add('error');
+                if (userId) document.getElementById('zoneid').classList.add('error');
+                setTimeout(() => document.querySelectorAll('.form-control').forEach(el => el.classList.remove('error')), 500);
+                return;
+            }
+
+            selectedItem = item;
+            renderItems(); // Re-render to update active state
+            renderPayments(); // Update harga di metode pembayaran
+            updateTotal();
+            checkShowActionBar();
+        }
+
+        function selectPayment(method, element) {
+            if (!selectedItem) {
+                showToast('Silakan pilih nominal Diamonds terlebih dahulu.', 'error');
+                return;
+            }
+
+            selectedPayment = method;
+
+            document.querySelectorAll('.payment-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+
+            updateTotal();
+            checkShowActionBar();
+        }
+
+        function updateTotal() {
+            const display = document.getElementById('totalAmountDisplay');
+            if (selectedItem) {
+                display.innerText = formatRupiah(selectedItem.price);
+            } else {
+                display.innerText = 'Rp 0';
+            }
+        }
+
+        function checkShowActionBar() {
+            const bar = document.getElementById('actionBar');
+            const isProductPage = document.getElementById('product').classList.contains('active');
+
+            if (selectedItem && selectedPayment && isProductPage) {
+                bar.classList.add('visible');
+            } else {
+                bar.classList.remove('visible');
+            }
+        }
+
+        // --- NAVIGATION ---
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById('nav-' + pageId).classList.add('active');
+
+            window.scrollTo(0, 0);
+
+            // Footer text update
+            const footerText = document.getElementById('footer-subtext');
+            const actionBar = document.getElementById('actionBar');
+
+            if (pageId === 'home') {
+                footerText.innerText = "Selamat datang di toko top up Mobile Legends terpercaya.";
+                actionBar.classList.remove('visible');
+            } else if (pageId === 'product') {
+                footerText.innerText = "Top Up Mobile Legends: Bang Bang.";
+            } else if (pageId === 'check') {
+                footerText.innerText = "Lacak status pembayaran Anda disini.";
+                actionBar.classList.remove('visible');
+            }
+        }
+
+        // --- CHECK TRANSACTION ---
+        function checkTransactionStatus() {
+            const input = document.getElementById('invoiceInput');
+            const resultBox = document.getElementById('transactionResult');
+            const statusBadge = document.getElementById('statusBadge');
+
+            if (!input.value) {
+                showToast('Masukkan nomor Invoice.', 'error');
+                return;
+            }
+
+            resultBox.style.display = 'none';
+
+            setTimeout(() => {
+                resultBox.style.display = 'block';
+                const isPaid = Math.random() > 0.5;
+
+                if (isPaid) {
+                    statusBadge.innerText = "Pembayaran Berhasil";
+                    statusBadge.className = "status-badge status-success";
+                } else {
+                    statusBadge.innerText = "Menunggu Pembayaran";
+                    statusBadge.className = "status-badge status-pending";
+                }
+            }, 800);
+        }
+
+        // --- CHECKOUT & MODAL ---
+        function openConfirmation() {
+            const userId = document.getElementById('userid').value;
+            const zoneId = document.getElementById('zoneid').value;
+
+            if (!userId || !zoneId) {
+                showToast('Data akun tidak lengkap.', 'error');
+                return;
+            }
+            if (!selectedItem || !selectedPayment) return;
+
+            // Isi Modal
+            document.getElementById('confirmGame').innerText = mlbbData.name;
+            document.getElementById('confirmNick').innerText = "Player_" + userId;
+            document.getElementById('confirmID').innerText = `${userId} (${zoneId})`;
+            document.getElementById('confirmItem').innerText = `${selectedItem.amount} ${mlbbData.currencyName}`;
+            document.getElementById('confirmPayment').innerText = selectedPayment.name;
+            document.getElementById('confirmTotal').innerText = formatRupiah(selectedItem.price);
+
+            document.getElementById('confirmModal').classList.add('open');
+        }
+
+        function closeModal() {
+            document.getElementById('confirmModal').classList.remove('open');
+        }
+
+        function processPayment() {
+            const btn = document.getElementById('btnConfirmPay');
+            const originalText = btn.innerText;
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Memproses...';
+
+            setTimeout(() => {
+                closeModal();
+                showToast('Pesanan berhasil! Silakan bayar.', 'success');
+                btn.disabled = false;
+                btn.innerText = originalText;
+            }, 2000);
+        }
+
+        // --- UTILS ---
+        function formatRupiah(number) {
+            return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(number);
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+
+            toast.innerHTML = `
+                <i class="fa-solid ${icon}"></i>
+                <span>${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease-out forwards';
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3000);
+        }
+    </script>
+</body>
+
+</html>
